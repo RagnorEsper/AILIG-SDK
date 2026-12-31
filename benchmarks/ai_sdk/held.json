@@ -1,0 +1,5 @@
+{
+  "offset": "ailig 0.1\nmodule held.offset\nprofile pure\nlet p:i32 = 17\nlet q:i32 = 8\nlet out:i32 = arith.sub p q\nreturn out\n",
+  "chain": "ailig 0.1\nmodule held.chain\nprofile pure\nlet a:i64 = 4\nlet b:i64 = 7\nlet c:i64 = arith.add a b\nlet d:i64 = arith.mul c b\nreturn d\n",
+  "fix": "ailig 0.1\nmodule held.fix\nprofile pure\nlet m:i32 = 5\nlet n:i32 = 11\nlet total:i32 = arith.add m n\nreturn total\n"
+}
