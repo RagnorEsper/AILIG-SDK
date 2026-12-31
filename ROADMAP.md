@@ -54,3 +54,40 @@ fixa as referências antes da coleta e guarda a chave dos modelos em separado.
 A métrica exige identidade canônica exata, incluindo nomes. Soluções alternativas
 equivalentes podem receber zero. O controle local acertou 1/1 com a referência
 e 0/1 com entrada inválida. Adaptadores e coleta cega com modelos reais pendentes.
+
+### Piloto SDK-5 com inferência local
+
+Em b887fd2, duas variantes Qwen2.5-Coder-Instruct Q4_K_M responderam aos
+mesmos três prompts de desenvolvimento. A acertou o reparo e B acertou a
+geração. Cada uma obteve 1/2 módulos com identidade canônica exata no SDK.
+B respondeu ABSTAIN ao caso incompleto. A falhou nesse caso. A amostra cobre
+uma tentativa por tarefa e uma família. A avaliação usa IDs cegos no script,
+com a associação conhecida pelo organizador. O conjunto reservado, a comparação
+com ferramentas e a reprodução independente continuam pendentes.
+
+Os arquivos A.json e B.json guardam respostas, tempos e tokens do runtime.
+A coleta usou Edge headless em Windows x64, WebAssembly CPU com uma thread,
+contexto 1024, temperatura zero, seed 42 e teto de 160 tokens. Três versões
+do backend Python e uma tentativa nativa Node falharam na inicialização antes
+da coleta. O coletor WebAssembly recebeu somente prompts e pesos.
+
+- A usa Qwen/Qwen2.5-Coder-0.5B-Instruct-GGUF, SHA-256 1d9614638d18024d0fbb36575a15f1302a3adf044df10345688ec4f6e1c4ff32
+- B usa Qwen/Qwen2.5-Coder-1.5B-Instruct-GGUF, SHA-256 cc324af070c2ecbfd324a30884d2f951a7ff756aba85cb811a6ec436933bb046
+
+Na raiz, com o cliente instalado e o binário compilado, reproduza a pontuação
+com o comando abaixo. Use a extensão .exe no Windows.
+
+    python benchmarks/ai_sdk/pilot.py target/debug/ailig-ai-sdk benchmarks/ai_sdk/A.json benchmarks/ai_sdk/B.json
+
+Para coletar novamente, copie collect.mjs para um diretório temporário e
+instale nele playwright-core e @wllama/wllama@4.1.0 via npm. Gere prompts
+a partir de benchmarks/ai_sdk com o cliente instalado.
+
+    python -c "import pilot,json; print(json.dumps({k:pilot.PREFIX+v for k,v in pilot.TASKS.items()}))" > tasks.json
+
+Execute no diretório temporário para cada modelo com os caminhos locais.
+
+    node collect.mjs CAMINHO_EDGE CAMINHO_GGUF A < tasks.json > A.json
+
+A pontuação remove espaços externos e um bloco Markdown envolvente.
+O arquivo references.json contém os gabaritos definidos antes da coleta.

@@ -1,0 +1,28 @@
+{
+  "modules": [
+    {
+      "blind_id": "A",
+      "mode": "prompt",
+      "correct": 1,
+      "total": 2,
+      "cases": {
+        "product": false,
+        "repair": true
+      }
+    },
+    {
+      "blind_id": "B",
+      "mode": "prompt",
+      "correct": 1,
+      "total": 2,
+      "cases": {
+        "product": true,
+        "repair": false
+      }
+    }
+  ],
+  "appropriate_abstention": {
+    "A": false,
+    "B": true
+  }
+}

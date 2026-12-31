@@ -8,6 +8,7 @@ from ailig_ai_sdk import Client
 
 def score(client, rows):
     groups = {}
+    identities = {}
     for row in rows:
         key = (row["blind_id"], row["mode"])
         cases = groups.setdefault(key, {})
@@ -17,6 +18,9 @@ def score(client, rows):
         expected = client.check(row["reference"])
         if expected["status"] != "success":
             raise ValueError("invalid reference")
+        identity = expected["canonical_sha256"]
+        if identities.setdefault(case, identity) != identity:
+            raise ValueError("inconsistent case reference")
         answer = client.check(row["source"])
         cases[case] = (answer["status"] == "success" and
                        answer["canonical_sha256"] == expected["canonical_sha256"])

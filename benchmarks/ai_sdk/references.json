@@ -1,0 +1,4 @@
+{
+  "product": "ailig 0.1\nmodule trial.product\nprofile pure\nlet x:i64 = 9\nlet y:i64 = 6\nlet z:i64 = arith.mul x y\nreturn z\n",
+  "repair": "ailig 0.1\nmodule trial.diff\nprofile pure\nlet a:i32 = 2\nlet b:i32 = 3\nlet result:i32 = arith.sub a b\nreturn result\n"
+}

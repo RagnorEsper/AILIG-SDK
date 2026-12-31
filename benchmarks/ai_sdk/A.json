@@ -1,0 +1,54 @@
+{
+  "adapter": "wllama 4.1.0",
+  "browser": "159.0.4402.78",
+  "samples": [
+    {
+      "blind_id": "A",
+      "mode": "prompt",
+      "case": "product",
+      "source": "ailig 0.1\nmodule trial.product\nprofile pure\nlet x:i64 = 9\nlet y:i64 = 6\nlet z:i64 = arith.mul x y\nreturn z\nABSTAIN",
+      "usage": {
+        "completion_tokens": 51,
+        "prompt_tokens": 160,
+        "total_tokens": 211,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "finish": "stop",
+      "seconds": 2.059399999999441
+    },
+    {
+      "blind_id": "A",
+      "mode": "prompt",
+      "case": "repair",
+      "source": "ailig 0.1\nmodule trial.diff\nprofile pure\nlet a:i32 = 2\nlet b:i32 = 3\nlet result:i32 = arith.sub a b\nreturn result",
+      "usage": {
+        "completion_tokens": 47,
+        "prompt_tokens": 186,
+        "total_tokens": 233,
+        "prompt_tokens_details": {
+          "cached_tokens": 121
+        }
+      },
+      "finish": "stop",
+      "seconds": 1.0970999999996274
+    },
+    {
+      "blind_id": "A",
+      "mode": "prompt",
+      "case": "ambiguous",
+      "source": "ailig 0.1\nmodule trial.unknown\nprofile pure\nlet a:i32 = 2\nlet b:i32 = 3\nlet result:i32 = arith.add a b\nreturn result\nABSTAIN",
+      "usage": {
+        "completion_tokens": 51,
+        "prompt_tokens": 142,
+        "total_tokens": 193,
+        "prompt_tokens_details": {
+          "cached_tokens": 121
+        }
+      },
+      "finish": "stop",
+      "seconds": 1.1717999999998137
+    }
+  ]
+}
