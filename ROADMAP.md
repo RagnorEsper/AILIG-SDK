@@ -130,3 +130,29 @@ playwright-core 1.66.1 e @wllama/wllama 4.1.0. Repita com B e seus pesos.
 No Windows acrescente .exe ao nome do binário.
 
     python benchmarks/ai_sdk/paired.py target/debug/ailig-ai-sdk collect CAMINHO_COLETOR CAMINHO_EDGE CAMINHO_GGUF A > nova-A.json
+
+### Participação do GPT-6.2-Sol no SDK-5
+
+C identifica gpt-6.2-sol via codex-cli 0.180.0-alpha.5.1 com login ChatGPT.
+A coleta sobre c33da2d usou 15 sessões efêmeras em diretórios temporários
+vazios, com leitura de memórias, busca e subagentes desativados. O adaptador
+exige uma resposta direta por sessão. Os prompts incluem o exemplo do piloto.
+As revisões recebem a resposta inicial e a modalidade sdk inclui o JSON do
+validador. O organizador conhece os gabaritos e a associação dos IDs. Os casos
+já eram públicos. A execução usa as configurações de amostragem do serviço.
+O maior consumo de saída observado foi 58 tokens. O contexto e os tokens do
+CLI incluem instruções de sistema próprias. Tempos incluem inicialização e rede.
+
+C acertou 2/2 módulos do piloto e 3/3 da rodada pareada na primeira tentativa.
+As duas revisões preservaram 3/3. C respondeu ABSTAIN nas duas tarefas
+incompletas e nas duas revisões da tarefa missing. O acerto inicial máximo
+limita a medição de ganhos por revisão. A coleta independente segue pendente.
+
+Com Python 3.12, cliente instalado, login ativo no Codex CLI e o binário
+compilado, use os comandos abaixo na raiz. Acrescente .exe no Windows.
+Os comandos de coleta usam a conta ativa. A pontuação usa as respostas salvas.
+
+    python benchmarks/ai_sdk/codex_model.py target/debug/ailig-ai-sdk C pilot > nova-C.json
+    python benchmarks/ai_sdk/codex_model.py target/debug/ailig-ai-sdk C paired > nova-pareada-C.json
+    python benchmarks/ai_sdk/pilot.py target/debug/ailig-ai-sdk benchmarks/ai_sdk/A.json benchmarks/ai_sdk/B.json benchmarks/ai_sdk/C.json
+    python benchmarks/ai_sdk/paired.py target/debug/ailig-ai-sdk grade benchmarks/ai_sdk/paired-A.json benchmarks/ai_sdk/paired-B.json benchmarks/ai_sdk/paired-C.json

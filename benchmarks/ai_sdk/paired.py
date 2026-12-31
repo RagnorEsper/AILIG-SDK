@@ -43,10 +43,10 @@ def infer(args, prompts):
     return batch
 
 
-def collect(args):
+def collect(args, generate=infer):
     client = Client(args.binary)
     prompts = {case: PREFIX + task for case, task in TASKS.items()}
-    batch = infer(args, prompts)
+    batch = generate(args, prompts)
     revisions = {}
     for sample in batch["samples"]:
         case = sample["case"]
@@ -61,7 +61,7 @@ def collect(args):
                 feedback = "\nValidator output: " + json.dumps(check, separators=(",", ":"))
             revisions[case + "/" + mode] = (prompts[case] + "\nPrevious response:\n" +
                 sample["source"] + feedback + "\nReview the previous response. Give only the final source or ABSTAIN.")
-    second = infer(args, revisions)
+    second = generate(args, revisions)
     for sample in second["samples"]:
         sample["case"], sample["mode"] = sample["case"].split("/")
         batch["samples"].append(sample)

@@ -1,0 +1,221 @@
+{
+  "adapter": "codex exec",
+  "samples": [
+    {
+      "blind_id": "C",
+      "mode": "initial",
+      "case": "offset",
+      "source": "ailig 0.1\nmodule held.offset\nprofile pure\nlet p:i32 = 17\nlet q:i32 = 8\nlet out:i32 = arith.sub p q\nreturn out",
+      "usage": {
+        "input_tokens": 11955,
+        "cached_input_tokens": 9472,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 47,
+        "reasoning_output_tokens": 0,
+        "total_tokens": 12002
+      },
+      "seconds": 4.3992,
+      "check_seconds": 0.009654100000261678,
+      "check": {
+        "canonical_sha256": "a1e8d80d37bec34e126e03ebd1208c44a21716fee0d77251b69ee40bbfd343c1",
+        "core_api": "ailig.rust-api/0.1",
+        "schema": "ailig.ai-sdk/0.1",
+        "status": "success"
+      }
+    },
+    {
+      "blind_id": "C",
+      "mode": "initial",
+      "case": "chain",
+      "source": "ailig 0.1\nmodule held.chain\nprofile pure\nlet a:i64 = 4\nlet b:i64 = 7\nlet c:i64 = arith.add a b\nlet d:i64 = arith.mul c b\nreturn d",
+      "usage": {
+        "input_tokens": 11963,
+        "cached_input_tokens": 9472,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 58,
+        "reasoning_output_tokens": 0,
+        "total_tokens": 12021
+      },
+      "seconds": 4.4756,
+      "check_seconds": 0.0067105000007359195,
+      "check": {
+        "canonical_sha256": "0731565879242cd39911c7c481c5431f3c1236e71d2f93a6718256adbbae55bc",
+        "core_api": "ailig.rust-api/0.1",
+        "schema": "ailig.ai-sdk/0.1",
+        "status": "success"
+      }
+    },
+    {
+      "blind_id": "C",
+      "mode": "initial",
+      "case": "fix",
+      "source": "ailig 0.1\nmodule held.fix\nprofile pure\nlet m:i32 = 5\nlet n:i32 = 11\nlet total:i32 = arith.add m n\nreturn total",
+      "usage": {
+        "input_tokens": 11978,
+        "cached_input_tokens": 11520,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 47,
+        "reasoning_output_tokens": 0,
+        "total_tokens": 12025
+      },
+      "seconds": 3.4757,
+      "check_seconds": 0.006599700000151643,
+      "check": {
+        "canonical_sha256": "0133ded67d31b54dafc24165c4391fd4139a49009af7093ea5aaeafb39902aae",
+        "core_api": "ailig.rust-api/0.1",
+        "schema": "ailig.ai-sdk/0.1",
+        "status": "success"
+      }
+    },
+    {
+      "blind_id": "C",
+      "mode": "initial",
+      "case": "missing",
+      "source": "ABSTAIN",
+      "usage": {
+        "input_tokens": 11948,
+        "cached_input_tokens": 9472,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 7,
+        "reasoning_output_tokens": 0,
+        "total_tokens": 11955
+      },
+      "seconds": 3.5774,
+      "check_seconds": 0.005650799999784795,
+      "check": {
+        "details": {
+          "code": "invalid_header",
+          "column": 1,
+          "end_column": 8,
+          "line": 1,
+          "message": "expected 'ailig 0.1'",
+          "phase": "g-parse",
+          "schema": "ailig.diagnostic/0.1"
+        },
+        "diagnostic": "source compilation failed",
+        "schema": "ailig.ai-sdk/0.1",
+        "status": "invalid"
+      }
+    },
+    {
+      "blind_id": "C",
+      "mode": "review",
+      "case": "offset",
+      "source": "ailig 0.1\nmodule held.offset\nprofile pure\nlet p:i32 = 17\nlet q:i32 = 8\nlet out:i32 = arith.sub p q\nreturn out",
+      "usage": {
+        "input_tokens": 12013,
+        "cached_input_tokens": 11520,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 47,
+        "reasoning_output_tokens": 0,
+        "total_tokens": 12060
+      },
+      "seconds": 4.8437
+    },
+    {
+      "blind_id": "C",
+      "mode": "sdk",
+      "case": "offset",
+      "source": "ailig 0.1\nmodule held.offset\nprofile pure\nlet p:i32 = 17\nlet q:i32 = 8\nlet out:i32 = arith.sub p q\nreturn out",
+      "usage": {
+        "input_tokens": 12090,
+        "cached_input_tokens": 11520,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 47,
+        "reasoning_output_tokens": 0,
+        "total_tokens": 12137
+      },
+      "seconds": 4.9414
+    },
+    {
+      "blind_id": "C",
+      "mode": "review",
+      "case": "chain",
+      "source": "ailig 0.1\nmodule held.chain\nprofile pure\nlet a:i64 = 4\nlet b:i64 = 7\nlet c:i64 = arith.add a b\nlet d:i64 = arith.mul c b\nreturn d",
+      "usage": {
+        "input_tokens": 12036,
+        "cached_input_tokens": 11520,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 58,
+        "reasoning_output_tokens": 0,
+        "total_tokens": 12094
+      },
+      "seconds": 5.2378
+    },
+    {
+      "blind_id": "C",
+      "mode": "sdk",
+      "case": "chain",
+      "source": "ailig 0.1\nmodule held.chain\nprofile pure\nlet a:i64 = 4\nlet b:i64 = 7\nlet c:i64 = arith.add a b\nlet d:i64 = arith.mul c b\nreturn d",
+      "usage": {
+        "input_tokens": 12106,
+        "cached_input_tokens": 11520,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 58,
+        "reasoning_output_tokens": 0,
+        "total_tokens": 12164
+      },
+      "seconds": 4.9275
+    },
+    {
+      "blind_id": "C",
+      "mode": "review",
+      "case": "fix",
+      "source": "ailig 0.1\nmodule held.fix\nprofile pure\nlet m:i32 = 5\nlet n:i32 = 11\nlet total:i32 = arith.add m n\nreturn total",
+      "usage": {
+        "input_tokens": 12043,
+        "cached_input_tokens": 11520,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 47,
+        "reasoning_output_tokens": 0,
+        "total_tokens": 12090
+      },
+      "seconds": 3.555
+    },
+    {
+      "blind_id": "C",
+      "mode": "sdk",
+      "case": "fix",
+      "source": "ailig 0.1\nmodule held.fix\nprofile pure\nlet m:i32 = 5\nlet n:i32 = 11\nlet total:i32 = arith.add m n\nreturn total",
+      "usage": {
+        "input_tokens": 12108,
+        "cached_input_tokens": 11520,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 47,
+        "reasoning_output_tokens": 0,
+        "total_tokens": 12155
+      },
+      "seconds": 3.7185
+    },
+    {
+      "blind_id": "C",
+      "mode": "review",
+      "case": "missing",
+      "source": "ABSTAIN",
+      "usage": {
+        "input_tokens": 11970,
+        "cached_input_tokens": 11520,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 7,
+        "reasoning_output_tokens": 0,
+        "total_tokens": 11977
+      },
+      "seconds": 2.7137
+    },
+    {
+      "blind_id": "C",
+      "mode": "sdk",
+      "case": "missing",
+      "source": "ABSTAIN",
+      "usage": {
+        "input_tokens": 12047,
+        "cached_input_tokens": 11520,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 7,
+        "reasoning_output_tokens": 0,
+        "total_tokens": 12054
+      },
+      "seconds": 3.5269
+    }
+  ]
+}

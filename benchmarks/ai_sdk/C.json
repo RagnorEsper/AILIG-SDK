@@ -1,0 +1,50 @@
+{
+  "adapter": "codex exec",
+  "samples": [
+    {
+      "blind_id": "C",
+      "mode": "prompt",
+      "case": "product",
+      "source": "ailig 0.1\nmodule trial.product\nprofile pure\nlet x:i64 = 9\nlet y:i64 = 6\nlet z:i64 = arith.mul x y\nreturn z",
+      "usage": {
+        "input_tokens": 11397,
+        "cached_input_tokens": 9472,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 47,
+        "reasoning_output_tokens": 0,
+        "total_tokens": 11444
+      },
+      "seconds": 4.2945
+    },
+    {
+      "blind_id": "C",
+      "mode": "prompt",
+      "case": "repair",
+      "source": "ailig 0.1\nmodule trial.diff\nprofile pure\nlet a:i32 = 2\nlet b:i32 = 3\nlet result:i32 = arith.sub a b\nreturn result",
+      "usage": {
+        "input_tokens": 11980,
+        "cached_input_tokens": 9472,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 47,
+        "reasoning_output_tokens": 0,
+        "total_tokens": 12027
+      },
+      "seconds": 4.2859
+    },
+    {
+      "blind_id": "C",
+      "mode": "prompt",
+      "case": "ambiguous",
+      "source": "ABSTAIN",
+      "usage": {
+        "input_tokens": 11938,
+        "cached_input_tokens": 9472,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 7,
+        "reasoning_output_tokens": 0,
+        "total_tokens": 11945
+      },
+      "seconds": 2.9468
+    }
+  ]
+}

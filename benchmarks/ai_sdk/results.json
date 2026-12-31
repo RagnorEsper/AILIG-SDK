@@ -19,10 +19,21 @@
         "product": true,
         "repair": false
       }
+    },
+    {
+      "blind_id": "C",
+      "mode": "prompt",
+      "correct": 2,
+      "total": 2,
+      "cases": {
+        "product": true,
+        "repair": true
+      }
     }
   ],
   "appropriate_abstention": {
     "A": false,
-    "B": true
+    "B": true,
+    "C": true
   }
 }

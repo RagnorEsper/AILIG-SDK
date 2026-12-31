@@ -65,6 +65,39 @@
         "chain": false,
         "fix": false
       }
+    },
+    {
+      "blind_id": "C",
+      "mode": "initial",
+      "correct": 3,
+      "total": 3,
+      "cases": {
+        "offset": true,
+        "chain": true,
+        "fix": true
+      }
+    },
+    {
+      "blind_id": "C",
+      "mode": "review",
+      "correct": 3,
+      "total": 3,
+      "cases": {
+        "offset": true,
+        "chain": true,
+        "fix": true
+      }
+    },
+    {
+      "blind_id": "C",
+      "mode": "sdk",
+      "correct": 3,
+      "total": 3,
+      "cases": {
+        "offset": true,
+        "chain": true,
+        "fix": true
+      }
     }
   ],
   "metrics": [
@@ -109,6 +142,27 @@
       "abstained": true,
       "tokens": 2108,
       "seconds": 7.7952
+    },
+    {
+      "blind_id": "C",
+      "mode": "initial",
+      "abstained": true,
+      "tokens": 48003,
+      "seconds": 15.9279
+    },
+    {
+      "blind_id": "C",
+      "mode": "review",
+      "abstained": true,
+      "tokens": 96224,
+      "seconds": 32.2781
+    },
+    {
+      "blind_id": "C",
+      "mode": "sdk",
+      "abstained": true,
+      "tokens": 96513,
+      "seconds": 33.0708
     }
   ],
   "offline_replay": [
@@ -147,6 +201,24 @@
       "case": "fix",
       "selected": "sdk",
       "correct": false
+    },
+    {
+      "blind_id": "C",
+      "case": "offset",
+      "selected": "initial",
+      "correct": true
+    },
+    {
+      "blind_id": "C",
+      "case": "chain",
+      "selected": "initial",
+      "correct": true
+    },
+    {
+      "blind_id": "C",
+      "case": "fix",
+      "selected": "initial",
+      "correct": true
     }
   ]
 }
