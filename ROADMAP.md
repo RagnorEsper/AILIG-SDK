@@ -40,3 +40,17 @@ passou em Windows e Linux. SDK-5 é a próxima etapa.
 ## Frente paralela AI Integration SDK
 
 [Plano SDK-0–SDK-7](./AILIG%20AI%20Integration%20SDK.md). SDK-0 a SDK-4 estão implementados em escopo experimental. SDK-5 permanece pendente. Preservar as autorizações do operador e os limites do [guia SDK](./docs/sdk/README.md).
+
+## SDK-5 experimental
+
+O avaliador cego local usa Python 3.12 e o cliente SDK 0.1.0 sobre o núcleo
+fc08915. Execute na raiz após compilar os binários e instalar o cliente.
+
+    python benchmarks/ai_sdk/score.py target/debug/ailig-ai-sdk benchmarks/ai_sdk/control.json
+
+No Windows use a extensão .exe. Cada linha da lista JSON identifica modelo
+anonimizado, modalidade, caso, fonte de referência e resposta. O organizador
+fixa as referências antes da coleta e guarda a chave dos modelos em separado.
+A métrica exige identidade canônica exata, incluindo nomes. Soluções alternativas
+equivalentes podem receber zero. O controle local acertou 1/1 com a referência
+e 0/1 com entrada inválida. Adaptadores e coleta cega com modelos reais pendentes.

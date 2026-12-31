@@ -1,0 +1,16 @@
+[
+  {
+    "blind_id": "control",
+    "mode": "valid",
+    "case": "choice",
+    "reference": "ailig 0.1\nmodule examples.pure_choice\nprofile pure\n\nlet left:i64 = 7\nlet right:i64 = 3\nlet condition:bool = cmp.lt right left\nlet difference:i64 = arith.sub left right\nlet product:i64 = arith.mul left right\nlet selected:i64 = value.select condition product difference\nreturn selected\n",
+    "source": "ailig 0.1\nmodule examples.pure_choice\nprofile pure\n\nlet left:i64 = 7\nlet right:i64 = 3\nlet condition:bool = cmp.lt right left\nlet difference:i64 = arith.sub left right\nlet product:i64 = arith.mul left right\nlet selected:i64 = value.select condition product difference\nreturn selected\n"
+  },
+  {
+    "blind_id": "control",
+    "mode": "invalid",
+    "case": "choice",
+    "reference": "ailig 0.1\nmodule examples.pure_choice\nprofile pure\n\nlet left:i64 = 7\nlet right:i64 = 3\nlet condition:bool = cmp.lt right left\nlet difference:i64 = arith.sub left right\nlet product:i64 = arith.mul left right\nlet selected:i64 = value.select condition product difference\nreturn selected\n",
+    "source": "bad"
+  }
+]
