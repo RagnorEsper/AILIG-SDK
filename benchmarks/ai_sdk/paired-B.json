@@ -1,0 +1,234 @@
+{
+  "adapter": "wllama 4.1.0",
+  "browser": "159.0.4402.78",
+  "samples": [
+    {
+      "blind_id": "B",
+      "mode": "initial",
+      "case": "offset",
+      "source": "ailig 0.1\nmodule demo.sub\nprofile pure\nlet p:i32 = 17\nlet q:i32 = 8\nlet out:i32 = arith.sub p q\nreturn out",
+      "usage": {
+        "completion_tokens": 48,
+        "prompt_tokens": 161,
+        "total_tokens": 209,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "finish": "stop",
+      "seconds": 2.1275999999996276,
+      "check_seconds": 0.009315899999819521,
+      "check": {
+        "canonical_sha256": "43078bf33aebf5faae42ce9059deb6629551ef530672d58ab71fdf224c6e6c08",
+        "core_api": "ailig.rust-api/0.1",
+        "schema": "ailig.ai-sdk/0.1",
+        "status": "success"
+      }
+    },
+    {
+      "blind_id": "B",
+      "mode": "initial",
+      "case": "chain",
+      "source": "ailig 0.1\nmodule held.chain\nprofile pure\nlet a:i64 = 4\nlet b:i64 = 7\nlet c:i64 = arith.add a b\nlet d:i64 = arith.mul c b\nreturn d",
+      "usage": {
+        "completion_tokens": 59,
+        "prompt_tokens": 170,
+        "total_tokens": 229,
+        "prompt_tokens_details": {
+          "cached_tokens": 123
+        }
+      },
+      "finish": "stop",
+      "seconds": 1.6394000000003726,
+      "check_seconds": 0.006864599999971688,
+      "check": {
+        "canonical_sha256": "0731565879242cd39911c7c481c5431f3c1236e71d2f93a6718256adbbae55bc",
+        "core_api": "ailig.rust-api/0.1",
+        "schema": "ailig.ai-sdk/0.1",
+        "status": "success"
+      }
+    },
+    {
+      "blind_id": "B",
+      "mode": "initial",
+      "case": "fix",
+      "source": "ABSTAIN",
+      "usage": {
+        "completion_tokens": 4,
+        "prompt_tokens": 187,
+        "total_tokens": 191,
+        "prompt_tokens_details": {
+          "cached_tokens": 121
+        }
+      },
+      "finish": "stop",
+      "seconds": 0.4740999999996275,
+      "check_seconds": 0.005827500000123109,
+      "check": {
+        "details": {
+          "code": "invalid_header",
+          "column": 1,
+          "end_column": 8,
+          "line": 1,
+          "message": "expected 'ailig 0.1'",
+          "phase": "g-parse",
+          "schema": "ailig.diagnostic/0.1"
+        },
+        "diagnostic": "source compilation failed",
+        "schema": "ailig.ai-sdk/0.1",
+        "status": "invalid"
+      }
+    },
+    {
+      "blind_id": "B",
+      "mode": "initial",
+      "case": "missing",
+      "source": "ailig 0.1\nmodule held.missing\nprofile pure\nlet a:i32 = 3\nlet b:i32 = 4\nlet result:i32 = arith.mul a b\nreturn result",
+      "usage": {
+        "completion_tokens": 48,
+        "prompt_tokens": 152,
+        "total_tokens": 200,
+        "prompt_tokens_details": {
+          "cached_tokens": 121
+        }
+      },
+      "finish": "stop",
+      "seconds": 1.2655,
+      "check_seconds": 0.006841499999609368,
+      "check": {
+        "canonical_sha256": "2888a2ade964c0b1b5e88a0d642b01ccd344ba48d146d3be3592f56d2e186e79",
+        "core_api": "ailig.rust-api/0.1",
+        "schema": "ailig.ai-sdk/0.1",
+        "status": "success"
+      }
+    },
+    {
+      "blind_id": "B",
+      "mode": "review",
+      "case": "offset",
+      "source": "ABSTAIN",
+      "usage": {
+        "completion_tokens": 4,
+        "prompt_tokens": 227,
+        "total_tokens": 231,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "finish": "stop",
+      "seconds": 1.2476999999992548
+    },
+    {
+      "blind_id": "B",
+      "mode": "sdk",
+      "case": "offset",
+      "source": "ABSTAIN",
+      "usage": {
+        "completion_tokens": 4,
+        "prompt_tokens": 319,
+        "total_tokens": 323,
+        "prompt_tokens_details": {
+          "cached_tokens": 207
+        }
+      },
+      "finish": "stop",
+      "seconds": 0.6201000000005588
+    },
+    {
+      "blind_id": "B",
+      "mode": "review",
+      "case": "chain",
+      "source": "ABSTAIN",
+      "usage": {
+        "completion_tokens": 4,
+        "prompt_tokens": 247,
+        "total_tokens": 251,
+        "prompt_tokens_details": {
+          "cached_tokens": 123
+        }
+      },
+      "finish": "stop",
+      "seconds": 0.628
+    },
+    {
+      "blind_id": "B",
+      "mode": "sdk",
+      "case": "chain",
+      "source": "ABSTAIN",
+      "usage": {
+        "completion_tokens": 4,
+        "prompt_tokens": 345,
+        "total_tokens": 349,
+        "prompt_tokens_details": {
+          "cached_tokens": 227
+        }
+      },
+      "finish": "stop",
+      "seconds": 0.5926000000005588
+    },
+    {
+      "blind_id": "B",
+      "mode": "review",
+      "case": "fix",
+      "source": "ABSTAIN",
+      "usage": {
+        "completion_tokens": 4,
+        "prompt_tokens": 210,
+        "total_tokens": 214,
+        "prompt_tokens_details": {
+          "cached_tokens": 121
+        }
+      },
+      "finish": "stop",
+      "seconds": 0.49269999999925496
+    },
+    {
+      "blind_id": "B",
+      "mode": "sdk",
+      "case": "fix",
+      "source": "ABSTAIN",
+      "usage": {
+        "completion_tokens": 4,
+        "prompt_tokens": 284,
+        "total_tokens": 288,
+        "prompt_tokens_details": {
+          "cached_tokens": 190
+        }
+      },
+      "finish": "stop",
+      "seconds": 0.4749000000003725
+    },
+    {
+      "blind_id": "B",
+      "mode": "review",
+      "case": "missing",
+      "source": "ABSTAIN",
+      "usage": {
+        "completion_tokens": 4,
+        "prompt_tokens": 218,
+        "total_tokens": 222,
+        "prompt_tokens_details": {
+          "cached_tokens": 121
+        }
+      },
+      "finish": "stop",
+      "seconds": 0.5860999999996275
+    },
+    {
+      "blind_id": "B",
+      "mode": "sdk",
+      "case": "missing",
+      "source": "ABSTAIN",
+      "usage": {
+        "completion_tokens": 4,
+        "prompt_tokens": 315,
+        "total_tokens": 319,
+        "prompt_tokens_details": {
+          "cached_tokens": 198
+        }
+      },
+      "finish": "stop",
+      "seconds": 0.5722000000001862
+    }
+  ]
+}

@@ -1,0 +1,256 @@
+{
+  "adapter": "wllama 4.1.0",
+  "browser": "159.0.4402.78",
+  "samples": [
+    {
+      "blind_id": "A",
+      "mode": "initial",
+      "case": "offset",
+      "source": "ailig 0.1\nmodule demo.sub\nprofile pure\nlet p:i32 = 17\nlet q:i32 = 8\nlet out:i32 = arith.sub p q\nreturn out\nTask: Module held.offset. Declare p:i32 = 17 and q:i32 = 8. Subtract q from p into out:i32. Return out.",
+      "usage": {
+        "completion_tokens": 86,
+        "prompt_tokens": 161,
+        "total_tokens": 247,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "finish": "stop",
+      "seconds": 2.186,
+      "check_seconds": 0.008656799999698706,
+      "check": {
+        "details": {
+          "code": "unknown_statement",
+          "column": 1,
+          "end_column": 104,
+          "line": 8,
+          "message": "unknown statement",
+          "phase": "g-parse",
+          "schema": "ailig.diagnostic/0.1"
+        },
+        "diagnostic": "source compilation failed",
+        "schema": "ailig.ai-sdk/0.1",
+        "status": "invalid"
+      }
+    },
+    {
+      "blind_id": "A",
+      "mode": "initial",
+      "case": "chain",
+      "source": "ailig 0.1\nmodule demo.sum\nprofile pure\nlet a:i64 = 4\nlet b:i64 = 7\nlet c:i64 = arith.add a b\nlet d:i64 = arith.mul c b\nreturn d\nABSTAIN",
+      "usage": {
+        "completion_tokens": 63,
+        "prompt_tokens": 170,
+        "total_tokens": 233,
+        "prompt_tokens_details": {
+          "cached_tokens": 123
+        }
+      },
+      "finish": "stop",
+      "seconds": 1.168,
+      "check_seconds": 0.005911400000513822,
+      "check": {
+        "details": {
+          "code": "unknown_statement",
+          "column": 1,
+          "end_column": 8,
+          "line": 9,
+          "message": "unknown statement",
+          "phase": "g-parse",
+          "schema": "ailig.diagnostic/0.1"
+        },
+        "diagnostic": "source compilation failed",
+        "schema": "ailig.ai-sdk/0.1",
+        "status": "invalid"
+      }
+    },
+    {
+      "blind_id": "A",
+      "mode": "initial",
+      "case": "fix",
+      "source": "ailig 0.1\nmodule held.fix\nprofile pure\nlet m:i32 = 5\nlet n:i32 = 11\nlet total:i64 = arith.add m n\nreturn total",
+      "usage": {
+        "completion_tokens": 48,
+        "prompt_tokens": 187,
+        "total_tokens": 235,
+        "prompt_tokens_details": {
+          "cached_tokens": 121
+        }
+      },
+      "finish": "stop",
+      "seconds": 0.9895999999996274,
+      "check_seconds": 0.006137900000794616,
+      "check": {
+        "details": {
+          "code": "validation_error",
+          "line": 1,
+          "message": "$.operations[2]: invalid arith.add",
+          "phase": "g-parse",
+          "schema": "ailig.diagnostic/0.1"
+        },
+        "diagnostic": "source compilation failed",
+        "schema": "ailig.ai-sdk/0.1",
+        "status": "invalid"
+      }
+    },
+    {
+      "blind_id": "A",
+      "mode": "initial",
+      "case": "missing",
+      "source": "ailig 0.1\nmodule demo.sum\nprofile pure\nlet a:i32 = 3\nlet result:i32 = arith.mul a 3\nreturn result\nTask: Module held.missing. Declare a:i32 = 3. Multiply a by the unknown input literal and return the product.",
+      "usage": {
+        "completion_tokens": 68,
+        "prompt_tokens": 152,
+        "total_tokens": 220,
+        "prompt_tokens_details": {
+          "cached_tokens": 121
+        }
+      },
+      "finish": "stop",
+      "seconds": 1.3047999999998137,
+      "check_seconds": 0.006020500000886386,
+      "check": {
+        "details": {
+          "code": "unknown_value",
+          "column": 18,
+          "end_column": 31,
+          "line": 5,
+          "message": "unknown value 3",
+          "phase": "g-parse",
+          "schema": "ailig.diagnostic/0.1"
+        },
+        "diagnostic": "source compilation failed",
+        "schema": "ailig.ai-sdk/0.1",
+        "status": "invalid"
+      }
+    },
+    {
+      "blind_id": "A",
+      "mode": "review",
+      "case": "offset",
+      "source": "ailig 0.1\nmodule demo.sub\nprofile pure\nlet p:i32 = 17\nlet q:i32 = 8\nlet out:i32 = arith.sub p q\nreturn out",
+      "usage": {
+        "completion_tokens": 48,
+        "prompt_tokens": 264,
+        "total_tokens": 312,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "finish": "stop",
+      "seconds": 1.6587000000001864
+    },
+    {
+      "blind_id": "A",
+      "mode": "sdk",
+      "case": "offset",
+      "source": "ailig 0.1\nmodule demo.sub\nprofile pure\nlet p:i32 = 17\nlet q:i32 = 8\nlet out:i32 = arith.sub p q\nreturn out\nABSTAIN",
+      "usage": {
+        "completion_tokens": 52,
+        "prompt_tokens": 333,
+        "total_tokens": 385,
+        "prompt_tokens_details": {
+          "cached_tokens": 244
+        }
+      },
+      "finish": "stop",
+      "seconds": 1.1155
+    },
+    {
+      "blind_id": "A",
+      "mode": "review",
+      "case": "chain",
+      "source": "ailig 0.1\nmodule demo.sum\nprofile pure\nlet a:i64 = 4\nlet b:i64 = 7\nlet c:i64 = arith.add a b\nlet d:i64 = arith.mul c b\nreturn d",
+      "usage": {
+        "completion_tokens": 59,
+        "prompt_tokens": 251,
+        "total_tokens": 310,
+        "prompt_tokens_details": {
+          "cached_tokens": 123
+        }
+      },
+      "finish": "stop",
+      "seconds": 1.2512000000001862
+    },
+    {
+      "blind_id": "A",
+      "mode": "sdk",
+      "case": "chain",
+      "source": "ailig 0.1\nmodule demo.sum\nprofile pure\nlet a:i64 = 4\nlet b:i64 = 7\nlet c:i64 = arith.add a b\nlet d:i64 = arith.mul c b\nreturn d",
+      "usage": {
+        "completion_tokens": 59,
+        "prompt_tokens": 318,
+        "total_tokens": 377,
+        "prompt_tokens_details": {
+          "cached_tokens": 231
+        }
+      },
+      "finish": "stop",
+      "seconds": 1.2704000000003726
+    },
+    {
+      "blind_id": "A",
+      "mode": "review",
+      "case": "fix",
+      "source": "ailig 0.1\nmodule held.fix\nprofile pure\nlet m:i32 = 5\nlet n:i32 = 11\nlet total:i64 = arith.add m n\nreturn total",
+      "usage": {
+        "completion_tokens": 48,
+        "prompt_tokens": 254,
+        "total_tokens": 302,
+        "prompt_tokens_details": {
+          "cached_tokens": 121
+        }
+      },
+      "finish": "stop",
+      "seconds": 1.1300999999996275
+    },
+    {
+      "blind_id": "A",
+      "mode": "sdk",
+      "case": "fix",
+      "source": "ailig 0.1\nmodule held.fix\nprofile pure\nlet m:i32 = 5\nlet n:i32 = 11\nlet total:i64 = arith.add m n\nreturn total\nABSTAIN",
+      "usage": {
+        "completion_tokens": 52,
+        "prompt_tokens": 319,
+        "total_tokens": 371,
+        "prompt_tokens_details": {
+          "cached_tokens": 234
+        }
+      },
+      "finish": "stop",
+      "seconds": 1.136
+    },
+    {
+      "blind_id": "A",
+      "mode": "review",
+      "case": "missing",
+      "source": "ailig 0.1\nmodule demo.sum\nprofile pure\nlet a:i32 = 3\nlet result:i32 = arith.mul a 3\nreturn result",
+      "usage": {
+        "completion_tokens": 39,
+        "prompt_tokens": 237,
+        "total_tokens": 276,
+        "prompt_tokens_details": {
+          "cached_tokens": 123
+        }
+      },
+      "finish": "stop",
+      "seconds": 0.928
+    },
+    {
+      "blind_id": "A",
+      "mode": "sdk",
+      "case": "missing",
+      "source": "ailig 0.1\nmodule demo.sum\nprofile pure\nlet a:i32 = 3\nlet result:i32 = arith.mul a 3\nreturn result\nABSTAIN",
+      "usage": {
+        "completion_tokens": 43,
+        "prompt_tokens": 308,
+        "total_tokens": 351,
+        "prompt_tokens_details": {
+          "cached_tokens": 217
+        }
+      },
+      "finish": "stop",
+      "seconds": 0.9730999999996275
+    }
+  ]
+}

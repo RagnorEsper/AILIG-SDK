@@ -1,0 +1,152 @@
+{
+  "modules": [
+    {
+      "blind_id": "A",
+      "mode": "initial",
+      "correct": 0,
+      "total": 3,
+      "cases": {
+        "offset": false,
+        "chain": false,
+        "fix": false
+      }
+    },
+    {
+      "blind_id": "A",
+      "mode": "review",
+      "correct": 0,
+      "total": 3,
+      "cases": {
+        "offset": false,
+        "chain": false,
+        "fix": false
+      }
+    },
+    {
+      "blind_id": "A",
+      "mode": "sdk",
+      "correct": 0,
+      "total": 3,
+      "cases": {
+        "offset": false,
+        "chain": false,
+        "fix": false
+      }
+    },
+    {
+      "blind_id": "B",
+      "mode": "initial",
+      "correct": 1,
+      "total": 3,
+      "cases": {
+        "offset": false,
+        "chain": true,
+        "fix": false
+      }
+    },
+    {
+      "blind_id": "B",
+      "mode": "review",
+      "correct": 0,
+      "total": 3,
+      "cases": {
+        "offset": false,
+        "chain": false,
+        "fix": false
+      }
+    },
+    {
+      "blind_id": "B",
+      "mode": "sdk",
+      "correct": 0,
+      "total": 3,
+      "cases": {
+        "offset": false,
+        "chain": false,
+        "fix": false
+      }
+    }
+  ],
+  "metrics": [
+    {
+      "blind_id": "A",
+      "mode": "initial",
+      "abstained": false,
+      "tokens": 935,
+      "seconds": 5.6484
+    },
+    {
+      "blind_id": "A",
+      "mode": "review",
+      "abstained": false,
+      "tokens": 2135,
+      "seconds": 10.6164
+    },
+    {
+      "blind_id": "A",
+      "mode": "sdk",
+      "abstained": false,
+      "tokens": 2419,
+      "seconds": 10.1701
+    },
+    {
+      "blind_id": "B",
+      "mode": "initial",
+      "abstained": false,
+      "tokens": 829,
+      "seconds": 5.5066
+    },
+    {
+      "blind_id": "B",
+      "mode": "review",
+      "abstained": true,
+      "tokens": 1747,
+      "seconds": 8.4611
+    },
+    {
+      "blind_id": "B",
+      "mode": "sdk",
+      "abstained": true,
+      "tokens": 2108,
+      "seconds": 7.7952
+    }
+  ],
+  "offline_replay": [
+    {
+      "blind_id": "A",
+      "case": "offset",
+      "selected": "sdk",
+      "correct": false
+    },
+    {
+      "blind_id": "A",
+      "case": "chain",
+      "selected": "sdk",
+      "correct": false
+    },
+    {
+      "blind_id": "A",
+      "case": "fix",
+      "selected": "sdk",
+      "correct": false
+    },
+    {
+      "blind_id": "B",
+      "case": "offset",
+      "selected": "initial",
+      "correct": false
+    },
+    {
+      "blind_id": "B",
+      "case": "chain",
+      "selected": "initial",
+      "correct": true
+    },
+    {
+      "blind_id": "B",
+      "case": "fix",
+      "selected": "sdk",
+      "correct": false
+    }
+  ]
+}

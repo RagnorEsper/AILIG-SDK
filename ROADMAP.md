@@ -91,3 +91,42 @@ Execute no diretório temporário para cada modelo com os caminhos locais.
 
 A pontuação remove espaços externos e um bloco Markdown envolvente.
 O arquivo references.json contém os gabaritos definidos antes da coleta.
+
+### SDK-5 — revisão pareada com o validador
+
+O commit e4cb0a7 fixou quatro tarefas novas e os gabaritos antes da inferência.
+O coletor passou a usar a pasta do adaptador para localizar o runtime após uma
+falha de inicialização. O núcleo usado foi fc089151ea6a8f53d6a474bc60fd98aa9efd501d.
+A e B seguem a associação do piloto anterior. Cada modelo produziu uma resposta
+inicial por caso. Duas revisões receberam a mesma resposta e o mesmo pedido
+de revisão. A segunda recebeu também a saída JSON de Client.check via subprocesso.
+A ordem foi fixa, com revisão livre primeiro. A coleta usa prompts independentes
+e compartilha o cache de prefixos dentro de cada lote. Os gabaritos entram na
+pontuação após a coleta. As tarefas agora são públicas e integram o desenvolvimento.
+
+| Modelo | Módulos iniciais | Revisão livre | Revisão com SDK | Abstenção adequada inicial / livre / SDK |
+|---|---|---|---|---|
+| A | 0/3 | 0/3 | 0/3 | não / não / não |
+| B | 1/3 | 0/3 | 0/3 | não / sim / sim |
+
+B perdeu o acerto em chain nas duas revisões. Em offset, o módulo inicial de B
+compilou com nome diferente do pedido. O replay posterior que conserva fontes
+válidas e revisa apenas as rejeitadas preservou chain e manteve o erro de nome.
+O replay reutiliza as mesmas respostas. Este ensaio cobre uma família, uma
+tentativa inicial e uma revisão por modalidade. A seleção de ferramentas foi
+automática pelo script. A comparação de uso autônomo via MCP segue aberta.
+
+Os tempos em segundos somam inferência e, na modalidade SDK, a validação da
+primeira resposta. Os tokens incluem a primeira tentativa em cada acumulado.
+A carga dos pesos e a correção final ficam fora da medição. Os arquivos
+[de A](benchmarks/ai_sdk/paired-A.json) e [de B](benchmarks/ai_sdk/paired-B.json)
+incluem respostas, uso e diagnósticos. A [pontuação](benchmarks/ai_sdk/paired-results.json)
+pode ser reproduzida na raiz com o ambiente do piloto.
+
+    python benchmarks/ai_sdk/paired.py target/debug/ailig-ai-sdk grade benchmarks/ai_sdk/paired-A.json benchmarks/ai_sdk/paired-B.json
+
+Para repetir a coleta use a cópia de collect.mjs no diretório temporário com
+playwright-core 1.66.1 e @wllama/wllama 4.1.0. Repita com B e seus pesos.
+No Windows acrescente .exe ao nome do binário.
+
+    python benchmarks/ai_sdk/paired.py target/debug/ailig-ai-sdk collect CAMINHO_COLETOR CAMINHO_EDGE CAMINHO_GGUF A > nova-A.json

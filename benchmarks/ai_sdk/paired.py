@@ -36,7 +36,7 @@ def normalize(source):
 def infer(args, prompts):
     command = ["node", str(args.collector.resolve()), args.edge, str(args.model.resolve()), args.label]
     result = subprocess.run(command, input=json.dumps(prompts), text=True, encoding="utf8",
-                            capture_output=True, check=True, timeout=300)
+                            cwd=args.collector.resolve().parent, stdout=subprocess.PIPE, check=True, timeout=300)
     batch = json.loads(result.stdout)
     if [s["case"] for s in batch["samples"]] != list(prompts):
         raise ValueError("unexpected response order")
@@ -73,6 +73,7 @@ def grade(client, paths):
     rows = []
     summary = []
     seen = set()
+    replay = []
     for path in paths:
         samples = json.loads(path.read_text(encoding="utf8"))["samples"]
         name = samples[0]["blind_id"]
@@ -99,7 +100,14 @@ def grade(client, paths):
             for case, reference in refs.items():
                 rows.append(dict(blind_id=name, mode=mode, case=case,
                                  source=normalize(indexed[case, mode]["source"]), reference=reference))
-    return dict(modules=score(client, rows), metrics=summary)
+        for case in refs:
+            selected = "initial" if indexed[case, "initial"]["check"]["status"] == "success" else "sdk"
+            replay.append(dict(blind_id=name, case=case, selected=selected))
+    modules = score(client, rows)
+    outcomes = {(row["blind_id"], row["mode"]): row["cases"] for row in modules}
+    for item in replay:
+        item["correct"] = outcomes[item["blind_id"], item["selected"]][item["case"]]
+    return dict(modules=modules, metrics=summary, offline_replay=replay)
 
 
 if __name__ == "__main__":
