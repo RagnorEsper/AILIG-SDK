@@ -156,3 +156,15 @@ Os comandos de coleta usam a conta ativa. A pontuação usa as respostas salvas.
     python benchmarks/ai_sdk/codex_model.py target/debug/ailig-ai-sdk C paired > nova-pareada-C.json
     python benchmarks/ai_sdk/pilot.py target/debug/ailig-ai-sdk benchmarks/ai_sdk/A.json benchmarks/ai_sdk/B.json benchmarks/ai_sdk/C.json
     python benchmarks/ai_sdk/paired.py target/debug/ailig-ai-sdk grade benchmarks/ai_sdk/paired-A.json benchmarks/ai_sdk/paired-B.json benchmarks/ai_sdk/paired-C.json
+
+### Protocolo SDK-5 para a amostra de 120 tarefas
+
+Fixamos 100 módulos em cinco famílias de 20 e 20 pedidos com literal ausente.
+A coleta termina com uma resposta por tarefa, independentemente da pontuação.
+Cada sessão recebe o exemplo anterior e as regras de comparação e seleção.
+O validador confere identidade canônica com a referência. O caso incompleto
+exige ABSTAIN. O relatório calcula o intervalo de Wilson de 95% para cada
+proporção. Com 100 módulos, a meia largura máxima é de aproximadamente 9,6
+pontos percentuais sob o modelo binomial. As variantes compartilham estruturas
+e o intervalo serve de referência descritiva para este conjunto de desenvolvimento.
+O digest do corpus antes da coleta é af5350574c828eef339443a0939e996daf8ab6c5b70aca5e73534e1795415735.
