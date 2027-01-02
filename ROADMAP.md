@@ -168,3 +168,24 @@ proporção. Com 100 módulos, a meia largura máxima é de aproximadamente 9,6
 pontos percentuais sob o modelo binomial. As variantes compartilham estruturas
 e o intervalo serve de referência descritiva para este conjunto de desenvolvimento.
 O digest do corpus antes da coleta é af5350574c828eef339443a0939e996daf8ab6c5b70aca5e73534e1795415735.
+
+## 2027-01-01 — Prontidão experimental do SDK
+
+O desenvolvimento autônomo no repositório AILIG-SDK (passos 1–9 de `DEVELOPMENT.md`) está concluído no escopo documentado.
+
+### O que está pronto para uso experimental local
+
+- Adaptador JSON Rust + cliente Python para `capabilities` e `check` (read-only).
+- Servidor MCP stdio com as mesmas ferramentas (e execução/workspace somente com opt-in explícito do operador).
+- Supervisor de execução pura com limites de recursos e autorização obrigatória.
+- Workspace transacional SQLite para propostas de patch (commit/rollback fora do MCP).
+- Documentação bilíngue, quickstart, presets de Budget, checklist de reprodução e testes de edge cases que não exigem o núcleo.
+
+### O que permanece bloqueado ou pendente
+
+- Reprodução independente por terceiros da amostra de 120 tarefas e dos pilotos com modelos.
+- Revisão de segurança e gates de distribuição do projeto AILIG (não alterados neste repositório).
+- Qualquer expansão que exija mudanças na API pública do núcleo AILIG (requer permissão explícita).
+- Empacotamento público (PyPI) e suporte a plataformas além de Linux/Windows x86-64.
+
+O SDK continua experimental. Não há alegação de prontidão para produção nem de substituição do núcleo AILIG.
