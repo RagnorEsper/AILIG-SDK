@@ -67,6 +67,8 @@ com `Budget` opcional. O padrão é 3 s de parede, 2 s de CPU, 256 MiB,
 256 operações e 64 KiB de saída. Um `threading.Event` passado em `cancel`
 solicita cancelamento. Os limites aceitos estão em `execution.py`.
 
+Presets e faixas detalhadas: [execution.md](execution.md).
+
 Para expor `ailig_execute` no MCP, defina `AILIG_ENABLE_EXECUTION=1` e
 `AILIG_RUNNER_BIN` com o caminho absoluto do worker confiável. A ferramenta
 usa os limites padrão. Sem essa configuração, a ferramenta não é anunciada.
