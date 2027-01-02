@@ -31,10 +31,10 @@ SDK-0 to SDK-4 implemented and CI-green. SDK-5 partial. Not production-ready. M1
 6. **Budget presets & docs (DONE 2027-01-01)**  
    Added `docs/sdk/execution.md` with default ranges and three common presets (default / tight / generous). Linked from `docs/sdk/README.md`.
 
-7. **Reproduction checklist (NEXT)**  
-   Add a short section or `docs/sdk/REPRODUCTION.md` listing the exact commands a third party needs to verify basic `check` and authorized pure execution.
+7. **Reproduction checklist (DONE 2027-01-01)**  
+   Added `docs/sdk/REPRODUCTION.md` with exact commands for basic `check` and optional authorized pure execution.
 
-8. **Edge-case tests**  
+8. **Edge-case tests (NEXT)**  
    Add Python tests for malformed JSON, oversized requests, and missing environment variables (still without requiring a full core build if possible).
 
 9. **Final readiness review**  
