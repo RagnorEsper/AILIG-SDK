@@ -21,12 +21,32 @@ class Client:
                           ensure_ascii=False, separators=(",", ":")).encode("utf-8")
         if len(data) > MAX_BYTES:
             raise ValueError("request exceeds byte limit")
+        if not os.path.isfile(self.executable):
+            raise BackendError(f"validator binary not found: {self.executable}")
         try:
-            result = subprocess.run([self.executable], input=data, capture_output=True,
-                                    timeout=self.timeout, check=True, shell=False)
+            result = subprocess.run(
+                [self.executable],
+                input=data,
+                capture_output=True,
+                timeout=self.timeout,
+                check=False,
+                shell=False,
+            )
+        except subprocess.TimeoutExpired as exc:
+            raise BackendError(f"validator timed out after {self.timeout}s") from exc
+        except OSError as exc:
+            raise BackendError(f"failed to start validator: {exc}") from exc
+
+        if result.returncode != 0:
+            stderr = result.stderr.decode("utf-8", errors="replace").strip()
+            detail = f" (stderr: {stderr})" if stderr else ""
+            raise BackendError(f"validator exited with code {result.returncode}{detail}")
+
+        try:
             response = json.loads(result.stdout)
-        except (OSError, subprocess.SubprocessError, ValueError) as exc:
-            raise BackendError("local validator failed") from exc
+        except ValueError as exc:
+            raise BackendError("validator returned non-JSON output") from exc
+
         if not isinstance(response, dict) or response.get("schema") != SCHEMA or response.get("status") not in {"success", "invalid"}:
             raise BackendError("invalid validator response")
         return response
