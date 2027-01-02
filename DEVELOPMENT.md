@@ -20,18 +20,18 @@ Work stays exclusively in this repository. Changes to the AILIG core require pri
 - Clear environment-variable references in README ✅
 **Acceptance**: Manual verification of the quickstart commands on Linux. (Pending full local build confirmation; CI already covers the underlying path.)
 
-### M2 — SDK-5 evaluation completeness
+### M2 — SDK-5 evaluation completeness (in progress)
 **Goal**: Benchmark and pilot scripts are self-contained and documented.  
 **Deliverables**:
-- Verify `benchmarks/ai_sdk/*.py` run against the built binary
-- Document the 120-task protocol and how to reproduce published results
+- Verify `benchmarks/ai_sdk/*.py` run against the built binary (scripts reviewed; full run requires core)
+- Document the 120-task protocol and how to reproduce published results ✅ (README added; protocol remains in ROADMAP.md)
 **Acceptance**: Scripts exit cleanly when given the correct binary path.
 
-### M3 — Experimental packaging
+### M3 — Experimental packaging (partial)
 **Goal**: Cleaner install story and metadata.  
 **Deliverables**:
-- Improved `pyproject.toml` (URLs, classifiers, long description)
-- Installation notes that isolate the Python client from the full core when only check is needed
+- Improved `pyproject.toml` (URLs, classifiers, long description) ✅
+- Installation notes that isolate the Python client from the full core when only check is needed (quickstart in README covers the basic case)
 **Acceptance**: `pip install -e './sdk/python[mcp]'` succeeds after a successful `cargo build --bin ailig-ai-sdk`.
 
 ### M4 — Tests & diagnostics
