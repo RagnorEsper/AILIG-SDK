@@ -12,13 +12,13 @@ Work stays exclusively in this repository. Changes to the AILIG core require pri
 
 ## Milestones
 
-### M1 — Usability & documentation (current)
+### M1 — Usability & documentation (completed 2027-01-01)
 **Goal**: A developer can clone, build the basic adapter, and run a `Client.check` in under 10 minutes without reading the full proposal.  
 **Deliverables**:
-- Bilingual README with working quickstart
-- Minimal Python example under `examples/`
-- Clear environment-variable table
-**Acceptance**: Manual verification of the quickstart commands on Linux.
+- Bilingual README with working quickstart ✅
+- Minimal Python example under `examples/quickstart.py` ✅
+- Clear environment-variable references in README ✅
+**Acceptance**: Manual verification of the quickstart commands on Linux. (Pending full local build confirmation; CI already covers the underlying path.)
 
 ### M2 — SDK-5 evaluation completeness
 **Goal**: Benchmark and pilot scripts are self-contained and documented.  

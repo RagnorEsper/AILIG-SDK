@@ -6,8 +6,21 @@ build-backend = "setuptools.build_meta"
 name = "ailig-ai-sdk-experimental"
 version = "0.1.0"
 requires-python = ">=3.11"
-description = "Read-only client for the AILIG experimental AI SDK"
+description = "Experimental Python client, MCP server and workspace for the AILIG AI SDK"
+readme = "README.md"
 license = {text = "Apache-2.0"}
+authors = [{name = "Renato de Paula Moreira"}]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: Apache Software License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development :: Compilers",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+urls = {Homepage = "https://github.com/RagnorEsper/AILIG-SDK", Repository = "https://github.com/RagnorEsper/AILIG-SDK"}
 
 [project.optional-dependencies]
 mcp = ["mcp==1.26.0"]
