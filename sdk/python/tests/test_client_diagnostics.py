@@ -22,6 +22,11 @@ class ClientDiagnosticsTest(unittest.TestCase):
             client.check(huge)
         self.assertIn("byte limit", str(ctx.exception))
 
+    def test_source_must_be_string(self):
+        client = Client("/bin/true")
+        with self.assertRaises(TypeError):
+            client.check(123)  # type: ignore[arg-type]
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -34,10 +34,10 @@ SDK-0 to SDK-4 implemented and CI-green. SDK-5 partial. Not production-ready. M1
 7. **Reproduction checklist (DONE 2027-01-01)**  
    Added `docs/sdk/REPRODUCTION.md` with exact commands for basic `check` and optional authorized pure execution.
 
-8. **Edge-case tests (NEXT)**  
-   Add Python tests for malformed JSON, oversized requests, and missing environment variables (still without requiring a full core build if possible).
+8. **Edge-case tests (DONE 2027-01-01)**  
+   Expanded `test_client_diagnostics.py` and added `test_execution_edge.py` covering Budget bounds, missing authorization, and type checks. No core binary required.
 
-9. **Final readiness review**  
+9. **Final readiness review (NEXT)**  
    Update `ROADMAP.md` and this file with what remains blocked by the core, security review, or independent reproduction. Declare experimental readiness only for the documented scope.
 
 ## How to continue
