@@ -28,10 +28,10 @@ SDK-0 to SDK-4 implemented and CI-green. SDK-5 partial. Not production-ready. M1
 5. **MCP configuration example (DONE 2027-01-01)**  
    Added `examples/mcp-config.json` and `examples/mcp-config.md` showing a minimal local stdio MCP server setup with `AILIG_SDK_BIN` and optional execution/workspace variables.
 
-6. **Budget presets & docs (NEXT)**  
-   Document common `Budget` presets in `docs/sdk/README.md` or a short `docs/sdk/execution.md`.
+6. **Budget presets & docs (DONE 2027-01-01)**  
+   Added `docs/sdk/execution.md` with default ranges and three common presets (default / tight / generous). Linked from `docs/sdk/README.md`.
 
-7. **Reproduction checklist**  
+7. **Reproduction checklist (NEXT)**  
    Add a short section or `docs/sdk/REPRODUCTION.md` listing the exact commands a third party needs to verify basic `check` and authorized pure execution.
 
 8. **Edge-case tests**  
