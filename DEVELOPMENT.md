@@ -25,10 +25,10 @@ SDK-0 to SDK-4 implemented and CI-green. SDK-5 partial. Not production-ready. M1
 4. **Clearer client diagnostics (DONE 2027-01-01)**  
    Improved error messages in `sdk/python/ailig_ai_sdk/client.py` (missing binary, timeout, non-zero exit, non-JSON). Added `sdk/python/tests/test_client_diagnostics.py` (no core required).
 
-5. **MCP configuration example (NEXT)**  
-   Add `examples/mcp-config.json` (or markdown snippet) showing a minimal local MCP server setup with `AILIG_SDK_BIN`.
+5. **MCP configuration example (DONE 2027-01-01)**  
+   Added `examples/mcp-config.json` and `examples/mcp-config.md` showing a minimal local stdio MCP server setup with `AILIG_SDK_BIN` and optional execution/workspace variables.
 
-6. **Budget presets & docs**  
+6. **Budget presets & docs (NEXT)**  
    Document common `Budget` presets in `docs/sdk/README.md` or a short `docs/sdk/execution.md`.
 
 7. **Reproduction checklist**  

@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "ailig": {
+      "command": "python",
+      "args": ["-m", "ailig_ai_sdk.mcp_server"],
+      "env": {
+        "AILIG_SDK_BIN": "/absolute/path/to/target/debug/ailig-ai-sdk"
+      }
+    }
+  }
+}
